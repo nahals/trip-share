@@ -1,0 +1,75 @@
+/* The shared live map, on top of the app's own style.css (copied next to it when the site is published).
+   Phone: the app as it is, with Trip, Weather, Roads and Map tabs at the bottom.
+   Computer: the app in a wide window: tabs as a rail on the left, the app's column beside them, the map filling the rest.
+   Both: the photo header scrolls away under the page and a one-line status bar slides in; at the top it is back. */
+.leaflet-container { font: inherit; }
+.boot { position: fixed; inset: 0; z-index: 5000; display: grid; place-content: center; gap: .4rem; text-align: center; padding: 2rem; background: var(--bg); }
+.spin { width: 1.8rem; height: 1.8rem; margin: auto; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: sp 1s linear infinite; }
+@keyframes sp { to { transform: rotate(1turn); } }
+
+/* the one-line status that takes the header's place */
+.mini { position: absolute; z-index: 20; left: 0; right: 0; top: 0; padding: calc(.55rem + env(safe-area-inset-top)) 1rem .55rem;
+  background: var(--nav); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer;
+  transform: translateY(-110%); transition: transform .2s ease; }
+.mini.on { transform: none; }
+.mini .row { gap: .55rem; }
+.mini b { font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.minibar { position: relative; height: 4px; border-radius: 2px; background: var(--surface2); margin-top: .45rem; overflow: hidden; }
+.minibar i { position: absolute; inset: 0 auto 0 0; background: var(--accent-fill); border-radius: 2px; }
+.minibar b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--nav); }
+.sdot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--muted); flex: none; }
+.sdot.go { background: var(--good-fill); box-shadow: 0 0 0 4px rgba(34,197,94,.25); }
+.sdot.idle { background: var(--warn-fill); }
+.mapcard .sdot { margin: 0 .15rem; }
+/* the words shown instead of a speed over 60: they wrap rather than being cut off */
+.mini b.fun { white-space: normal; line-height: 1.2; text-wrap: balance; }
+.mini .row > .num { flex: none; }
+.pill.fun { border-radius: 1.2rem; line-height: 1.2; text-wrap: balance; }
+.hero .top .pill { flex: 0 1 auto; } .hero .top .pill + .pill { flex: none; } .pill .dot { flex: none; }
+.mapcard b { text-wrap: balance; }
+nav .rtbtn .nico { color: var(--bad); }
+/* a phone on its side: the short header has no room above the title, so the pills go beside it */
+@media (orientation: landscape) and (max-height: 520px) { .hero .top { justify-content: flex-end; } }
+
+/* the map: its own tab on a phone, always there on a computer */
+#tab-map { position: fixed; left: 0; right: 0; top: 0; bottom: var(--navh, 4rem); overflow: hidden; z-index: 5; }
+.me-dot.old { background: #7b8794; box-shadow: 0 0 0 5px rgba(123,135,148,.3); }
+/* the elf's car (share.js elfIcon): 64x56, the dot's centre is the marker's anchor at 32,52 */
+.elfmk { position: relative; width: 64px; height: 56px; }
+.elfmk svg { position: absolute; inset: 0; display: block; overflow: visible; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+.elfmk.west svg { transform: scaleX(-1); }
+.elfmk .me-dot { position: absolute; left: 26px; top: 46px; width: 12px; height: 12px; border-width: 2px; box-sizing: border-box; }
+.banner.lv2, .banner.lv3 { width: 100%; text-align: left; }
+.credits a { color: inherit; }
+
+.split { display: none; }
+
+@media (min-width: 900px) {
+  :root { --rail: 5.5rem; --col: clamp(27rem, 32vw, 34rem); }
+  /* slim scrollbars in the theme's colours, instead of the system's wide grey ones */
+  .tab, .bsheet { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+  .tab::-webkit-scrollbar, .bsheet::-webkit-scrollbar { width: 8px; }
+  .tab::-webkit-scrollbar-thumb, .bsheet::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 4px; }
+  .tab::-webkit-scrollbar-track, .bsheet::-webkit-scrollbar-track { background: transparent; }
+  /* the border between the column and the map: drag it to make either wider */
+  .split { display: block; position: fixed; z-index: 30; top: 0; bottom: 0; width: 12px; left: calc(var(--rail) + var(--col) - 6px);
+    cursor: col-resize; touch-action: none; }
+  .split::after { content: ""; position: absolute; top: 50%; left: 4px; width: 4px; height: 3rem; margin-top: -1.5rem; border-radius: 2px;
+    background: var(--line); transition: background .15s, height .15s; }
+  .split:hover::after, .split:focus-visible::after, .split.drag::after { background: var(--accent-fill); height: 5rem; margin-top: -2.5rem; }
+  body.resizing { cursor: col-resize; user-select: none; }
+  body.resizing #tab-map { pointer-events: none; }
+  nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail); flex-direction: column; justify-content: flex-start; gap: .9rem;
+    padding: 1.1rem .3rem; border-top: 0; border-right: 1px solid var(--line); }
+  nav button { flex: none; }
+  nav .maponly { display: none; }
+  main { position: fixed; left: var(--rail); top: 0; bottom: 0; width: var(--col); flex: none; border-right: 1px solid var(--line); }
+  .page > * { max-width: none; }
+  #tab-map, #tab-map[hidden] { display: block !important; left: calc(var(--rail) + var(--col)); bottom: 0; }
+  .maptop { display: none; }
+  #toasts { bottom: 1.5rem; }
+  /* a sheet is a dialog in the middle on a big screen */
+  .sheetwrap { justify-content: center; align-items: center; }
+  .bsheet { width: min(36rem, 92vw); max-height: 82vh; border-radius: 1.2rem; }
+  .bsheet .grab { display: none; }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Send only the site's origin: OpenStreetMap's tile servers refuse requests with no Referer (403), and the key after
+     # never goes in a Referer anyway. Camera pictures are still loaded with no referrer (roads.js imgEl). -->
+<meta name="referrer" content="strict-origin">
+<title>Road trip: live map</title>
+<link rel="stylesheet" href="leaflet.css?v=27908addb52e">
+<link rel="stylesheet" href="style.css?v=27908addb52e">
+<link rel="stylesheet" href="share.css?v=27908addb52e">
+</head>
+<body data-tab="trip">
+<div id="boot" class="boot"><div class="spin"></div></div>
+<main>
+  <div id="mini" class="mini" role="button" aria-label="Back to the top" onclick="document.getElementById('tab-'+TAB).scrollTo({top:0,behavior:'smooth'})"></div>
+  <section id="tab-trip" class="tab" aria-label="Trip">
+    <div class="hero" id="hero-trip"><div class="hero-img"></div><div class="hero-body"></div></div>
+    <div class="page" id="page-trip"></div>
+  </section>
+  <section id="tab-weather" class="tab" hidden aria-label="Weather">
+    <div class="hero short" id="hero-weather"><div class="hero-img"></div><div class="hero-body"></div></div>
+    <div class="page" id="page-weather"></div>
+  </section>
+  <section id="tab-roads" class="tab" hidden aria-label="Roads">
+    <div class="hero short" id="hero-roads"><div class="hero-img"></div><div class="hero-body"></div></div>
+    <div class="page" id="page-roads"></div>
+  </section>
+</main>
+<div id="split" class="split" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0" title="Drag to resize · double-click to reset"></div>
+<section id="tab-map" class="tab" hidden aria-label="Map">
+  <div id="map"></div><div id="mapTop" class="maptop"></div><div id="mapBar" class="mapbar"></div>
+</section>
+<nav id="nav" aria-label="Pages"></nav>
+
+<div id="sheet" class="sheetwrap" hidden>
+  <div class="scrim" onclick="closeSheet()"></div>
+  <div class="bsheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="leaflet.js?v=27908addb52e"></script>
+<script src="share.js?v=27908addb52e"></script>
+</body>
+</html>
